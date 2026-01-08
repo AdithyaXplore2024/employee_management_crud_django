@@ -1,0 +1,10 @@
+{% extends 'employees/base.html' %}
+{% block content %}
+<h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Employee</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-success">Save</button>
+  <a href="{% url 'employee_list' %}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}
